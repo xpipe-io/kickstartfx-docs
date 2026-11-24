@@ -19,7 +19,7 @@ The first step is to acquire an apple device, ideally a mac system. In practice,
 
 ### Codesigning
 
-The next step is to create Developer ID certificates as shown here: https://developer.apple.com/help/account/certificates/create-developer-id-certificates/. You will need to create two certificates, one application and one installer certificate for the .dmg and .pkg respectively. These .cer files will have to be converted into the .p12 format first.
+The next step is to create Developer ID certificates as shown in the [Apple developer documentation](https://developer.apple.com/help/account/certificates/create-developer-id-certificates/). You will need to create two certificates, one application and one installer certificate for the .dmg and .pkg respectively. These .cer files will have to be converted into the .p12 format first.
 
 First, convert the .cer into the .pem format:
 
@@ -38,7 +38,7 @@ This will prompt for a password you can set for the exported .p12 certificate. K
 Then, you can obtain the base64 representation of the key with:
 
 ```bash
-cat certificate.p12 | base64 --encode
+base64 -i certificate.p12
 ```
 
 You can now fill the following environment variables:
@@ -56,14 +56,14 @@ With these environment variables set, either locally or in the build pipeline, y
 The final step is setting notarization environment variables. These basically specify which apple account should be used to notarize your application and how you authenticate with it.
 
 To access your apple account from an external workflow, you will have to create an "App-specific password". To create an App-specific password:
-- Sign in to appleid.apple.com
+- Sign in to [appleid.apple.com](https://appleid.apple.com)
 - In the Sign-In and Security section, select App-Specific Passwords.
 - Select Generate an app-specific password or select the Add button(+).
 
 You can now fill the following environment variables:
 - `MACOS_NOTARIZATION_APPLE_ID` - The email address of your apple id
 - `MACOS_NOTARIZATION_APP_SPECIFIC_PASSWORD` - The app specific password you just created
-- `MACOS_NOTARIZATION_TEAM_ID` - The developer team id, which you can find in the membership details at https://developer.apple.com/account/#/membership
+- `MACOS_NOTARIZATION_TEAM_ID` - The developer team id, which you can find in the [membership details](https://developer.apple.com/account/#/membership) of your developer account
 
 If everything is configured correctly, the gradle build should now automatically sign and notarize your application.
 

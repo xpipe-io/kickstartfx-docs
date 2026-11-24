@@ -17,7 +17,7 @@ The **UpdateHandler** will start a thread that automatically checks for updates 
 
 To keep track of which kind of distribution your application is, e.g. is it an installer, a portable archive, a package manager installation, etc., KickstartFX keep struck of this in the **AppDistributionType** class. You can dynamically extend this class with your own distribution types. Every distribution type usually has the own method of checking and performing updates, so every distribution type you add should provide a different update handler implementation.
 
-For inspiration on how different distribution types might be implemented, see https://github.com/xpipe-io/xpipe/blob/master/app/src/main/java/io/xpipe/app/update/AppDistributionType.java.
+For inspiration on how different distribution types might be implemented, see the [XPipe AppDistributionType implementation](https://github.com/xpipe-io/xpipe/blob/master/app/src/main/java/io/xpipe/app/update/AppDistributionType.java).
 
 ## Installing updates
 

@@ -13,7 +13,7 @@ To start out, you ideally already have an .svg file for your logo. If not, then 
 
 The files in various different resolutions at **dist/logo/ico** are for the Windows installer/executable icon, which is an .ico file. You will have to export your svg logo into all the available resolutions in the ico directory.
 
-The actual ico file can then be generated with the ImageMagick `convert` command (You can run this in WSL if you are on Windows) with `cd dist/logo && convert ico/logo_*.png logo.ico`.
+The actual ico file can then be generated with the ImageMagick `magick` command (You can run this in WSL if you are on Windows) with `cd dist/logo && magick ico/logo_*.png logo.ico`.
 
 ## hicolor
 

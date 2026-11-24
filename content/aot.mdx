@@ -14,7 +14,7 @@ The AOT cache will also increase the size of your application distribution. If y
 
 You can find the gradle implementation that will perform these optimizations at build time in the file **train.gradle**.
 
-By default, these optimizations are only run in the CI pipeline. To override the behavior of when it is active, e.g. to also use it when creating builds locally, you can edit the property *trainAot* in the root **build.gradle** file to fully customize it. You can also just completely disable it there if you want.
+By default, these optimizations are only run in the CI pipeline. To override the behavior of when it is active, e.g. to also use it when creating builds locally, you can edit the property *enableAot* in the root **build.gradle** file to fully customize it. You can also just completely disable it there if you want.
 
 ## Defining the train method
 

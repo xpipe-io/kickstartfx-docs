@@ -23,7 +23,7 @@ The **AppI18n** class contains the code for handling translated strings. You can
 
 However, since you probably want to create a UI that reacts instantly to language changes, it is recommended to use `AppI18n.observable("<string>")`. This method returns an `ObservableValue<String>`, which will register updates when the application language changes. If you bind this observable value to a string property, like the `textProperty()` of a Label, the UI will update as soon as the language is changed. Updates to the ObservableValue are guaranteed to come from the platform thread, so you don't have to worry about any threading issues.
 
-To pass arguments to the translated string, you can just pass them as varargs in the `get()` and `observable()` methods. For example, the string `testString=Value 1: $VAL1$, Value 2: $VALUE2$` can be formatted with `AppI18n.get("testString", "first value", "second value")`.
+To pass arguments to the translated string, you can just pass them as varargs in the `get()` and `observable()` methods. For example, the string `testString=Value 1: $VAL1$, Value 2: $VAL2$` can be formatted with `AppI18n.get("testString", "first value", "second value")`.
 
 ## Using translated texts
 
@@ -33,7 +33,7 @@ In case you need more than just strings, e.g. fully-fledged Markdown documents, 
 
 Nowadays, with the advent of AI and language models, it is not really necessary anymore to make the task of translation creation a big community effort. Instead, you can feed your existing translations, usually starting from english, into a tool like DeepL to automatically create them for you. These won't be perfect, but will automate the bulk of the work that goes into creating translations. Community members who are interested in translating your project into their language then only have to perform minor fixes.
 
-For inspiration on how to accomplish this, take a look at this foojay article: https://foojay.io/today/localize-apps-with-ai/
+For inspiration on how to accomplish this, take a look at the foojay article [Localize apps with AI](https://foojay.io/today/localize-apps-with-ai/).
 
 ## Adding new languages
 

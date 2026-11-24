@@ -17,7 +17,7 @@ KickstartFX implements this using named pipes on Windows and sockets on Unix-bas
 
 Note that if you don't need instance management, you can just remove all the logic associated with the beacon code. Some kinds of applications don't need to communicate with each other, but most do if they want to offer a good user experience.
 
-You can find the named pipe at `\\.\pipe\kickstartfx` and the socket at `/tmp/kickstartfx.sock`. This uses the kebap name of the application name.
+You can find the named pipe at `\\.\pipe\<name>-<user>` and the socket at `<temp>/<name>-<user>.sock`, where `<name>` is the kebab-case application name, e.g. `kickstart-fx`, and `<temp>` is the system temporary directory. The user name is included because named pipes are machine-wide and the temporary directory might be shared between users, so each user session gets its own instance.
 
 When the first application instance starts up, it will create the pipe/socket and listen to any messages. If that file already exists, this is interpreted as another instance already running, and the application will communicate the startup message to this instance and quit.
 

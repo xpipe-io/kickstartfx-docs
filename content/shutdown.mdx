@@ -1,6 +1,6 @@
 ---
 title: App shutdown
-description: Improving startup performance
+description: Shutting down your application in an orderly fashion
 ---
 
 ## About
@@ -21,7 +21,7 @@ This means that you will have to take care of properly closing the Window when a
 
 ## External shutdown
 
-The operation modes and platform handling also work together to handle external shutdown requests, e.g. via a SIGTERM command when you CTRL+C in a terminal window while the application is running or when the OS signals it wants to shut down. The shutdown behavior for the application is then altered to perform a faster but still regular shutdown of the program state so that there is, for example, no lost save of user data possible. The shutdown behavior is also adapted to handle other cases, e.g. a shutdown request while the application is still starting.
+The operation modes and platform handling also work together to handle external shutdown requests, e.g. via a SIGINT when you press CTRL+C in a terminal window while the application is running, or via a SIGTERM when the OS signals it wants to shut down. The shutdown behavior for the application is then altered to perform a faster but still regular shutdown of the program state so that there is, for example, no lost save of user data possible. The shutdown behavior is also adapted to handle other cases, e.g. a shutdown request while the application is still starting.
 
 ## Customized exit behavior
 

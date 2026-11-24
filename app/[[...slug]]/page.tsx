@@ -26,7 +26,7 @@ export default async function Page(props: {
                 single: false,
               }} editOnGithub={{
       owner: 'xpipe-io',
-      repo: 'kickstartfx',
+      repo: 'kickstartfx-docs',
       sha: 'master',
       path: `content/${page.file.path}`,
     }}>
