@@ -1,4 +1,4 @@
-import type { Metadata } from 'next/types';
+import type { Metadata } from 'next';
 
 export function createMetadata(override: Metadata): Metadata {
     return {
@@ -8,7 +8,7 @@ export function createMetadata(override: Metadata): Metadata {
             description: override.description ?? undefined,
             url: 'https://kickstartfx.xpipe.io',
             images: 'https://kickstartfx.xpipe.io/images/social.png',
-            siteName: 'KickstartFX Docs',
+            siteName: 'KickstartFX',
             ...override.openGraph,
         },
         twitter: {

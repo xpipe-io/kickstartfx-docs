@@ -1,7 +1,24 @@
-import { defineDocs, defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
+import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 
-export const { docs, meta } = defineDocs({
-  dir: 'content',
+// You can customise Zod schemas for frontmatter and `meta.json` here
+// see https://fumadocs.dev/docs/mdx/collections
+export const docs = defineDocs({
+    dir: 'content',
+    docs: {
+        schema: pageSchema,
+        postprocess: {
+            // Needed for the Markdown versions of pages, see lib/llms.ts
+            includeProcessedMarkdown: true,
+        },
+    },
+    meta: {
+        schema: metaSchema,
+    },
 });
 
-export default defineConfig();
+export default defineConfig({
+    mdxOptions: {
+        // MDX options
+    },
+});

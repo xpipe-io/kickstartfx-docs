@@ -5,19 +5,23 @@ import {
   DocsDescription,
   DocsTitle,
 } from 'fumadocs-ui/page';
+import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { Callout } from 'fumadocs-ui/components/callout';
 import { InlineTOC } from 'fumadocs-ui/components/inline-toc';
+import type { Metadata } from 'next';
 
-export default async function Page(props: {
-  params: Promise<{ slug?: string[] }>;
-}) {
+export default async function Page(props: PageProps<'/[[...slug]]'>) {
   const params = await props.params;
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
   const MDX = page.data.body;
+  // Markdown version served by app/llms.mdx, the root page is at /index.md
+  const markdownUrl = page.url === '/' ? '/index.md' : `${page.url}.md`;
+  const githubPath = `content/${page.path}`;
+  const githubUrl = `https://github.com/xpipe-io/kickstartfx-docs/blob/master/${encodeURI(githubPath)}`;
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}
@@ -28,10 +32,14 @@ export default async function Page(props: {
       owner: 'xpipe-io',
       repo: 'kickstartfx-docs',
       sha: 'master',
-      path: `content/${page.file.path}`,
+      path: githubPath,
     }}>
       <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription>{page.data.description}</DocsDescription>
+      <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
+      <div className="flex flex-row flex-wrap gap-2 items-center border-b pb-6">
+        <MarkdownCopyButton markdownUrl={markdownUrl} />
+        <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
+      </div>
       <DocsBody>
         <MDX components={{ ...defaultMdxComponents, Callout, InlineTOC }} />
       </DocsBody>
@@ -43,9 +51,7 @@ export async function generateStaticParams() {
   return source.generateParams();
 }
 
-export async function generateMetadata(props: {
-  params: Promise<{ slug?: string[] }>;
-}) {
+export async function generateMetadata(props: PageProps<'/[[...slug]]'>): Promise<Metadata> {
   const params = await props.params;
   const page = source.getPage(params.slug);
   if (!page) notFound();
@@ -53,8 +59,8 @@ export async function generateMetadata(props: {
   return {
     title: page.data.title,
     description: page.data.description,
-      openGraph: {
-          url: `/${page.slugs.join('/')}`,
-      },
+    openGraph: {
+      url: `/${page.slugs.join('/')}`,
+    },
   };
 }
