@@ -47,6 +47,10 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
   );
 }
 
+// Every doc page is known at build time. Unknown paths then get the prerendered not-found page,
+// instead of a dynamic render that calls notFound() and only produces an empty error shell as HTML
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return source.generateParams();
 }
